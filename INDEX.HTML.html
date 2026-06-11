@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Vitrine da Saúde: O Poder das Frutas</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --green:#2d7a4f;--green-light:#3a9e67;--green-pale:#f0faf4;--green-border:#d1f0de;
+  --white:#fff;--gray-bg:#f4f6f4;--gray-subtle:#eef1ee;--gray-muted:#8a9a8c;--gray-text:#2c3a2e;
+  --radius:20px;--radius-sm:12px;
+}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,sans-serif;background:var(--gray-bg);color:var(--gray-text);min-height:100vh}
+
+/* ── HERO ── */
+.hero{
+  background:linear-gradient(160deg,#1a4d30 0%,#2d7a4f 55%,#3aaa6a 100%);
+  padding:5rem 1.5rem 4rem;text-align:center;position:relative;overflow:hidden
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")
+}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.12);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.9);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:6px 16px;border-radius:100px;margin-bottom:1.5rem}
+.hero-badge svg{width:14px;height:14px;fill:currentColor}
+.hero h1{font-size:clamp(2rem,5vw,3rem);font-weight:800;color:#fff;letter-spacing:-.03em;line-height:1.15;max-width:700px;margin:0 auto 1rem}
+.hero h1 em{font-style:normal;color:#a8e6c0}
+.hero p{color:rgba(255,255,255,.72);font-size:1.05rem;max-width:500px;margin:0 auto 2.5rem}
+.hero-stats{display:flex;justify-content:center;gap:1px;flex-wrap:wrap;max-width:500px;margin:0 auto}
+.hstat{flex:1;min-width:100px;background:rgba(255,255,255,.1);backdrop-filter:blur(4px);border:1px solid rgba(255,255,255,.12);padding:.9rem 1rem;border-radius:var(--radius-sm);text-align:center}
+.hstat strong{display:block;font-size:1.5rem;font-weight:800;color:#fff}
+.hstat span{font-size:.75rem;color:rgba(255,255,255,.6);letter-spacing:.04em;text-transform:uppercase}
+
+/* ── SECTION ── */
+.section{max-width:1200px;margin:0 auto;padding:3.5rem 1.25rem}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:2rem;flex-wrap:wrap;gap:.5rem}
+.section-head h2{font-size:1.6rem;font-weight:800;color:var(--gray-text);letter-spacing:-.02em}
+.section-head h2 span{color:var(--green)}
+.section-head p{font-size:.875rem;color:var(--gray-muted)}
+
+/* ── GRID ── */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.5rem}
+
+/* ── CARD ── */
+.card{
+  background:var(--white);border-radius:var(--radius);overflow:hidden;
+  border:1px solid rgba(0,0,0,.06);
+  box-shadow:0 2px 8px rgba(0,0,0,.05),0 0 0 0 transparent;
+  transition:transform .22s cubic-bezier(.34,1.56,.64,1),box-shadow .22s ease;
+  display:flex;flex-direction:column
+}
+.card:hover{transform:translateY(-6px) scale(1.01);box-shadow:0 12px 40px rgba(0,0,0,.12)}
+
+.card-img-wrap{position:relative;height:200px;overflow:hidden}
+.card-img-wrap img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s ease}
+.card:hover .card-img-wrap img{transform:scale(1.06)}
+.card-img-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(0,0,0,.45) 0%,transparent 60%)
+}
+.card-tag{
+  position:absolute;top:14px;left:14px;
+  background:rgba(255,255,255,.92);backdrop-filter:blur(6px);
+  color:var(--green);font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;
+  padding:4px 12px;border-radius:100px;border:1px solid var(--green-border)
+}
+.card-score{
+  position:absolute;bottom:14px;right:14px;
+  background:rgba(255,255,255,.95);backdrop-filter:blur(6px);
+  color:var(--green);font-size:13px;font-weight:800;
+  padding:4px 10px;border-radius:8px;display:flex;align-items:center;gap:4px
+}
+
+.card-body{padding:1.25rem 1.25rem .75rem;flex:1}
+.card-body h2{font-size:1.3rem;font-weight:800;color:var(--gray-text);margin-bottom:.3rem;letter-spacing:-.01em}
+.card-body .tagline{font-size:.8rem;color:var(--gray-muted);margin-bottom:1rem}
+
+.divider{height:1px;background:var(--gray-subtle);margin:.75rem 0}
+
+.label{font-size:.65rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gray-muted);margin-bottom:.45rem}
+.pills{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:.75rem}
+.pill{
+  background:var(--green-pale);color:var(--green);
+  font-size:11px;font-weight:600;padding:3px 10px;border-radius:100px;
+  border:1px solid var(--green-border)
+}
+.benefits{list-style:none;padding:0;margin-bottom:.25rem}
+.benefits li{font-size:13px;color:#4a5a4c;padding:4px 0 4px 1.2rem;position:relative;line-height:1.45}
+.benefits li::before{content:'';position:absolute;left:0;top:11px;width:6px;height:6px;border-radius:50%;background:var(--green-light)}
+
+/* ── QR FOOTER ── */
+.card-footer{
+  padding:1rem 1.25rem 1.25rem;
+  border-top:1px solid var(--gray-subtle);
+  display:flex;align-items:center;gap:1rem;
+  background:var(--gray-bg)
+}
+.qr-box{
+  flex-shrink:0;
+  background:#fff;
+  border:1px solid var(--green-border);
+  border-radius:var(--radius-sm);
+  padding:6px;
+  box-shadow:0 2px 8px rgba(45,122,79,.1)
+}
+.qr-box canvas{display:block;border-radius:6px}
+.qr-text strong{display:block;font-size:12px;font-weight:700;color:var(--gray-text);margin-bottom:2px}
+.qr-text p{font-size:11px;color:var(--gray-muted);line-height:1.4}
+.qr-text a{color:var(--green);font-weight:600;text-decoration:none;font-size:11px}
+.qr-text a:hover{text-decoration:underline}
+
+/* ── FOOTER ── */
+footer{background:var(--gray-text);color:rgba(255,255,255,.6);text-align:center;padding:2.5rem 1rem;font-size:13px}
+footer strong{color:#a8e6c0}
+
+/* ── CONTROLES INTERNOS DA PÁGINA SPA ── */
+#btn-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--white);
+  border: 1px solid var(--green-border);
+  color: var(--green);
+  padding: 0.75rem 1.5rem;
+  border-radius: 100px;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  text-decoration: none;
+  margin-bottom: 2rem;
+  box-shadow: 0 4px 12px rgba(45,122,79,0.06);
+  transition: all 0.2s ease;
+}
+#btn-back:hover {
+  background: var(--green);
+  color: var(--white);
+  transform: translateX(-3px);
+}
+
+/* Regras CSS acionadas dinamicamente quando uma fruta está isolada */
+.spa-mode-active .hero,
+.spa-mode-active .section-head,
+.spa-mode-active .card {
+  display: none !important;
+}
+.spa-mode-active .grid {
+  grid-template-columns: 1fr !important;
+  max-width: 550px;
+  margin: 0 auto;
+}
+.spa-mode-active .card.selected-fruit {
+  display: flex !important;
+  transform: none !important;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.06) !important;
+}
+
+@media(max-width:600px){BR .hero{padding:3.5rem 1rem 3rem}.hero-stats{gap:8px}.grid{grid-template-columns:1fr}.section-head{flex-direction:column;align-items:flex-start}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-badge">
+    <svg viewBox="0 0 24 24"><path d="M17 8C8 10 5.9 16.17 3.82 21.34L5.71 22l1-2.3A4.49 4.49 0 008 20C19 20 22 3 22 3c-1 2-8 2-8 2C14 2.5 17 4 17 8z"/></svg>
+    Alimentação Saudável
+  </div>
+  <h1>Vitrine da Saúde:<br><em>O Poder das Frutas</em></h1>
+  <p>Descubra os nutrientes e benefícios das frutas que transformam sua saúde todos os dias.</p>
+  <div class="hero-stats">
+    <div class="hstat"><strong>6</strong><span>Frutas</span></div>
+    <div class="hstat"><strong>24+</strong><span>Benefícios</span></div>
+    <div class="hstat"><strong>100%</strong><span>Natural</span></div>
+    <div class="hstat"><strong>QR</strong><span>Escaneável</span></div>
+  </div>
+</header>
+
+<main class="section">
+  <div class="section-head">
+    <h2>Frutas em <span>destaque</span></h2>
+    <p>Escaneie o QR de cada cartão para acessar diretamente</p>
+  </div>
+
+  <div class="grid">
+
+    <article class="card" id="morango">
+      <div class="card-img-wrap">
+        <img src="https://images.unsplash.com/photo-1464965911861-746a04b4bca6?w=600&q=80" alt="Morangos frescos" loading="lazy"/>
+        <div class="card-img-overlay"></div>
+        <span class="card-tag">Fruta Vermelha</span>
+        <div class="card-score">⭐ 9.2</div>
+      </div>
+      <div class="card-body">
+        <h2>Morango</h2>
+        <p class="tagline">Rico em antioxidantes e vitamina C</p>
+        <div class="label">Nutrientes principais</div>
+        <div class="pills">
+          <span class="pill">Vitamina C</span><span class="pill">Manganês</span>
+          <span class="pill">Folato</span><span class="pill">Antioxidantes</span><span class="pill">Fibras</span>
+        </div>
+        <div class="divider"></div>
+        <div class="label">Benefícios para a saúde</div>
+        <ul class="benefits">
+          <li>Fortalece o sistema imunológico</li>
+          <li>Auxilia no controle do açúcar no sangue</li>
+          <li>Protege o coração com antioxidantes</li>
+          <li>Promove pele saudável e radiante</li>
+        </ul>
+      </div>
+      <div class="card-footer">
+        <div class="qr-box"><canvas id="qr-morango"></canvas></div>
+        <div class="qr-text">
+          <strong>Acesse via QR Code</strong>
+          <p>Aponte a câmera para ver mais sobre</p>
+          <a href="#morango">vitrine/#morango</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card" id="banana">
+      <div class="card-img-wrap">
+        <img src="https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?w=600&q=80" alt="Bananas maduras" loading="lazy"/>
+        <div class="card-img-overlay"></div>
+        <span class="card-tag">Tropical</span>
+        <div class="card-score">⭐ 9.0</div>
+      </div>
+      <div class="card-body">
+        <h2>Banana</h2>
+        <p class="tagline">Energia rápida e potássio abundante</p>
+        <div class="label">Nutrientes principais</div>
+        <div class="pills">
+          <span class="pill">Potássio</span><span class="pill">Vitamina B6</span>
+          <span class="pill">Vitamina C</span><span class="pill">Magnésio</span><span class="pill">Fibras</span>
+        </div>
+        <div class="divider"></div>
+        <div class="label">Benefícios para a saúde</div>
+        <ul class="benefits">
+          <li>Regula a pressão arterial naturalmente</li>
+          <li>Melhora o humor e qualidade do sono</li>
+          <li>Fornece energia rápida e duradoura</li>
+          <li>Favorece a saúde digestiva</li>
+        </ul>
+      </div>
+      <div class="card-footer">
+        <div class="qr-box"><canvas id="qr-banana"></canvas></div>
+        <div class="qr-text">
+          <strong>Acesse via QR Code</strong>
+          <p>Aponte a câmera para ver mais sobre</p>
+          <a href="#banana">vitrine/#banana</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card" id="laranja">
+      <div class="card-img-wrap">
+        <img src="https://images.unsplash.com/photo-1582979512210-99b6a53386f9?w=600&q=80" alt="Laranjas frescos" loading="lazy"/>
+        <div class="card-img-overlay"></div>
+        <span class="card-tag">Cítrica</span>
+        <div class="card-score">⭐ 9.4</div>
+      </div>
+      <div class="card-body">
+        <h2>Laranja</h2>
+        <p class="tagline">Vitamina C e flavonoides poderosos</p>
+        <div class="label">Nutrientes principais</div>
+        <div class="pills">
+          <span class="pill">Vitamina C</span><span class="pill">Flavonoides</span>
+          <span class="pill">Cálcio</span><span class="pill">Tiamina</span><span class="pill">Folato</span>
+        </div>
+        <div class="divider"></div>
+        <div class="label">Benefícios para a saúde</div>
+        <ul class="benefits">
+          <li>Poderoso antioxidante natural</li>
+          <li>Reduz colesterol LDL ruim</li>
+          <li>Previne pedras nos rins</li>
+          <li>Protege contra infecções sazonais</li>
+        </ul>
+      </div>
+      <div class="card-footer">
+        <div class="qr-box"><canvas id="qr-laranja"></canvas></div>
+        <div class="qr-text">
+          <strong>Acesse via QR Code</strong>
+          <p>Aponte a câmera para ver mais sobre</p>
+          <a href="#laranja">vitrine/#laranja</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card" id="abacate">
+      <div class="card-img-wrap">
+        <img src="https://images.unsplash.com/photo-1519162808019-7de1683fa2ad?w=600&q=80" alt="Abacates cortados" loading="lazy"/>
+        <div class="card-img-overlay"></div>
+        <span class="card-tag">Superfood</span>
+        <div class="card-score">⭐ 9.6</div>
+      </div>
+      <div class="card-body">
+        <h2>Abacate</h2>
+        <p class="tagline">Gorduras boas e nutrientes essenciais</p>
+        <div class="label">Nutrientes principais</div>
+        <div class="pills">
+          <span class="pill">Gorduras boas</span><span class="pill">Vitamina K</span>
+          <span class="pill">Vitamina E</span><span class="pill">Potássio</span><span class="pill">Luteína</span>
+        </div>
+        <div class="divider"></div>
+        <div class="label">Benefícios para a saúde</div>
+        <ul class="benefits">
+          <li>Reduz inflamação no organismo</li>
+          <li>Melhora absorção de nutrientes</li>
+          <li>Protege a saúde ocular</li>
+          <li>Auxilia no controle do peso</li>
+        </ul>
+      </div>
+      <div class="card-footer">
+        <div class="qr-box"><canvas id="qr-abacate"></canvas></div>
+        <div class="qr-text">
+          <strong>Acesse via QR Code</strong>
+          <p>Aponte a câmera para ver mais sobre</p>
+          <a href="#abacate">vitrine/#abacate</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card" id="manga">
+      <div class="card-img-wrap">
+        <img src="https://images.unsplash.com/photo-1553279768-865429fa0078?w=600&q=80" alt="Mangas tropicais" loading="lazy"/>
+        <div class="card-img-overlay"></div>
+        <span class="card-tag">Tropical</span>
+        <div class="card-score">⭐ 9.1</div>
+      </div>
+      <div class="card-body">
+        <h2>Manga</h2>
+        <p class="tagline">Betacaroteno e enzimas digestivas</p>
+        <div class="label">Nutrientes principais</div>
+        <div class="pills">
+          <span class="pill">Vitamina A</span><span class="pill">Vitamina C</span>
+          <span class="pill">Betacaroteno</span><span class="pill">Amilase</span><span class="pill">Cobre</span>
+        </div>
+        <div class="divider"></div>
+        <div class="label">Benefícios para a saúde</div>
+        <ul class="benefits">
+          <li>Melhora a visão e saúde ocular</li>
+          <li>Auxilia a digestão com enzimas naturais</li>
+          <li>Propriedades anti-inflamatórias</li>
+          <li>Apoia a imunidade com vitaminas</li>
+        </ul>
+      </div>
+      <div class="card-footer">
+        <div class="qr-box"><canvas id="qr-manga"></canvas></div>
+        <div class="qr-text">
+          <strong>Acesse via QR Code</strong>
+          <p>Aponte a câmera para ver mais sobre</p>
+          <a href="#manga">vitrine/#manga</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card" id="mirtilo">
+      <div class="card-img-wrap">
+        <img src="https://images.unsplash.com/photo-1498557850523-fd3d118b962e?w=600&q=80" alt="Mirtilos frescos" loading="lazy"/>
+        <div class="card-img-overlay"></div>
+        <span class="card-tag">Antioxidante</span>
+        <div class="card-score">⭐ 9.8</div>
+      </div>
+      <div class="card-body">
+        <h2>Mirtilo</h2>
+        <p class="tagline">O campeão dos antioxidantes</p>
+        <div class="label">Nutrientes principais</div>
+        <div class="pills">
+          <span class="pill">Antocianinas</span><span class="pill">Vitamina C</span>
+          <span class="pill">Vitamina K</span><span class="pill">Resveratrol</span><span class="pill">Fibras</span>
+        </div>
+        <div class="divider"></div>
+        <div class="label">Benefícios para a saúde</div>
+        <ul class="benefits">
+          <li>Maior concentração de antioxidantes</li>
+          <li>Melhora memória e função cognitiva</li>
+          <li>Reduz pressão arterial</li>
+          <li>Combate radicais livres efetivamente</li>
+        </ul>
+      </div>
+      <div class="card-footer">
+        <div class="qr-box"><canvas id="qr-mirtilo"></canvas></div>
+        <div class="qr-text">
+          <strong>Acesse via QR Code</strong>
+          <p>Aponte a câmera para ver mais sobre</p>
+          <a href="#mirtilo">vitrine/#mirtilo</a>
+        </div>
+      </div>
+    </article>
+
+  </div>
+</main>
+
+<footer>
+  <strong>Vitrine da Saúde</strong> — Informações educativas sobre nutrição e bem-estar.<br>
+  <span style="font-size:11px;margin-top:6px;display:block;opacity:.6">Escaneie os QR Codes com a câmera do celular para acessar cada fruta diretamente.</span>
+</footer>
+
+<script>
+// ─── QR Code Generator — pure JS, zero dependencies ──────────────────────────
+var RSB=[
+  [1,26,19],[1,26,16],[1,26,13],[1,26,9],
+  [1,44,34],[1,44,28],[1,44,22],[1,44,16],
+  [1,70,55],[1,70,44],[2,35,17],[2,35,13],
+  [1,100,80],[2,50,32],[2,50,24],[4,25,9],
+  [1,134,108],[2,67,43],[2,33,15,2,34,16],[2,33,11,2,34,12],
+  [2,86,68],[4,43,27],[4,43,19],[4,43,15],
+  [2,98,78],[4,49,31],[2,32,14,4,33,15],[4,39,13,1,40,14],
+  [2,121,97],[2,60,38,2,61,39],[4,40,18,2,41,19],[4,40,14,2,41,15],
+  [2,146,116],[3,58,36,2,59,37],[4,36,16,4,37,17],[4,36,12,4,37,13],
+  [2,86,68,2,87,69],[4,69,43,1,70,44],[6,43,19,2,44,20],[6,43,15,2,44,16]
+];
+function getRSBlocks(v,e){var i=(v-1)*4+e,r=RSB[i];if(!r)throw new Error('v'+v+'e'+e);var l=[];for(var j=0;j<r.length;j+=3)for(var k=0;k<r[j];k++)l.push({totalCount:r[j+1],dataCount:r[j+2]});return l;}
+var EXP=new Array(256),LOG=new Array(256);
+EXP[0]=1;for(var i=1;i<256;i++){var _v=EXP[i-1]*2;if(_v>=256)_v^=285;EXP[i]=_v;}
+for(var i=0;i<255;i++)LOG[EXP[i]]=i;
+function gm(a,b){return a&&b?EXP[(LOG[a]+LOG[b])%255]:0;}
+function pmul(p,q){var r=new Array(p.length+q.length-1).fill(0);for(var i=0;i<p.length;i++)for(var j=0;j<q.length;j++)r[i+j]^=gm(p[i],q[j]);return r;}
+function pmod(p,g){var r=p.slice();for(var i=0;i<=p.length-g.length;i++){var c=r[i];if(!c)continue;for(var j=1;j<g.length;j++)r[i+j]^=gm(g[j],c);}return r.slice(p.length-g.length+1);}
+function gpoly(n){var g=[1];for(var i=0;i<n;i++)g=pmul(g,[1,EXP[i]]);return g;}
+var PP=[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54]];
+var G15=(1<<10)|(1<<8)|(1<<5)|(1<<4)|(1<<2)|(1<<1)|1,G15M=(1<<14)|(1<<12)|(1<<10)|(1<<4)|(1<<1);
+function bdig(d){var n=0;while(d){n++;d>>>=1;}return n;}
+function bfmt(d){var x=d<<10;while(bdig(x)-bdig(G15)>=0)x^=G15<<(bdig(x)-bdig(G15));return((d<<10)|x)^G15M;}
+function makeQR(text,ver){
+  var ecl=1,N=ver*4+17,mod=[];
+  for(var i=0;i<N;i++)mod[i]=new Array(N).fill(null);
+  function sfp(r,c){for(var dr=-1;dr<=7;dr++)for(var dc=-1;dc<=7;dc++){var nr=r+dr,nc=c+dc;if(nr<0||nr>=N||nc<0||nc>=N)continue;mod[nr][nc]=(dr>=0&&dr<=6&&(dc===0||dc===6))||(dc>=0&&dc<=6&&(dr===0||dr===6))||(dr>=2&&dr<=4&&dc>=2&&dc<=4);}}
+  sfp(0,0);sfp(N-7,0);sfp(0,N-7);
+  for(var i=8;i<N-8;i++){if(mod[6][i]===null)mod[6][i]=i%2===0;if(mod[i][6]===null)mod[i][6]=i%2===0;}
+  var ap=PP[ver-1]||[];
+  for(var ai=0;ai<ap.length;ai++)for(var aj=0;aj<ap.length;aj++){var ar=ap[ai],ac=ap[aj];if(mod[ar][ac]!==null)continue;for(var dr=-2;dr<=2;dr++)for(var dc=-2;dc<=2;dc++)mod[ar+dr][ac+dc]=(dr===-2||dr===2||dc===-2||dc===2||(dr===0&&dc===0));}
+  mod[4*ver+9][8]=true;
+  var bytes=[];
+  for(var i=0;i<text.length;i++){var c=text.charCodeAt(i);if(c>0x7FF){bytes.push(0xE0|(c>>12));bytes.push(0x80|((c>>6)&0x3F));bytes.push(0x80|(c&0x3F));}else if(c>0x7F){bytes.push(0xC0|(c>>6));bytes.push(0x80|(c&0x3F));}else bytes.push(c);}
+  var rsb=getRSBlocks(ver,ecl),totalData=rsb.reduce(function(s,b){return s+b.dataCount;},0);
+  var bits=[];
+  function pb(v,n){for(var i=n-1;i>=0;i--)bits.push((v>>i)&1);}
+  pb(4,4);pb(bytes.length,ver<10?8:16);
+  for(var i=0;i<bytes.length;i++)pb(bytes[i],8);
+  if(bits.length+4<=totalData*8)pb(0,4);
+  while(bits.length%8)bits.push(0);
+  var PAD=[0xEC,0x11],pi=0;while(bits.length<totalData*8){pb(PAD[pi%2],8);pi++;}
+  var db=[];for(var i=0;i<bits.length;i+=8){var b=0;for(var j=0;j<8;j++)b=(b<<1)|bits[i+j];db.push(b);}
+  var off=0;
+  var dc=rsb.map(function(b){var d=db.slice(off,off+b.dataCount);off+=b.dataCount;return d;});
+  var ec=rsb.map(function(b,i){var n=b.totalCount-b.dataCount;var g=gpoly(n);var m=dc[i].concat(new Array(n).fill(0));return pmod(m,g);});
+  var cw=[],mdc=Math.max.apply(null,dc.map(function(d){return d.length;})),mec=Math.max.apply(null,ec.map(function(e){return e.length;}));
+  for(var i=0;i<mdc;i++)dc.forEach(function(d){if(i<d.length)cw.push(d[i]);});
+  for(var i=0;i<mec;i++)ec.forEach(function(e){if(i<e.length)cw.push(e[i]);});
+  var masks=[function(r,c){return(r+c)%2===0;},function(r,c){return r%2===0;},function(r,c){return c%3===0;},function(r,c){return(r+c)%3===0;},function(r,c){return(Math.floor(r/2)+Math.floor(c/3))%2===0;},function(r,c){return(r*c)%2+(r*c)%3===0;},function(r,c){return((r*c)%2+(r*c)%3)%2===0;},function(r,c){return((r*c)%3+(r+c)%2)%2===0;}];
+  function applyData(mfn){var g=mod.map(function(row){return row.slice();});var ci=0,bi=7,col=N-1;while(col>0){if(col===6)col--;var up=true;for(var row=0;row<N;row++){var r=up?N-1-row:row;for(var cx=0;cx<2;cx++){var c=cx===0?col:col-1;if(g[r][c]!==null)continue;var bit=(ci<cw.length)?((cw[ci]>>bi)&1):0;bi--;if(bi<0){ci++;bi=7;}g[r][c]=mfn(r,c)?!bit:!!bit;}}up=!up;col-=2;}return g;}
+  function pen(g){var p=0,n=N;for(var r=0;r<n;r++){var run=1;for(var c=1;c<n;c++){if(g[r][c]===g[r][c-1])run++;else{if(run>=5)p+=run-2;run=1;}}if(run>=5)p+=run-2;}for(var c=0;c<n;c++){var run=1;for(var r=1;r<n;r++){if(g[r][c]===g[r-1][c])run++;else{if(run>=5)p+=run-2;run=1;}}if(run>=5)p+=run-2;}for(var r=0;r<n-1;r++)for(var c=0;c<n-1;c++)if(g[r][c]===g[r+1][c]&&g[r][c]===g[r][c+1]&&g[r][c]===g[r+1][c+1])p+=3;var dark=0,tot=n*n;for(var r=0;r<n;r++)for(var c=0;c<n;c++)if(g[r][c])dark++;p+=Math.floor(Math.abs(10*dark/tot-5))*10;return p;}
+  var bg=null,bp=Infinity,bm=0;
+  for(var mi=0;mi<8;mi++){var g=applyData(masks[mi]);var pv=pen(g);if(pv<bp){bp=pv;bg=g;bm=mi;}}
+  var fb=bfmt((ecl<<3)|bm),fba=[];for(var i=14;i>=0;i--)fba.push((fb>>i)&1);
+  var fi=0;
+  for(var i=0;i<=5;i++)bg[8][i]=!!fba[fi++];
+  bg[8][7]=!!fba[fi++];bg[8][8]=!!fba[fi++];bg[7][8]=!!fba[fi++];
+  for(var i=5;i>=0;i--)bg[i][8]=!!fba[fi++];
+  fi=0;
+  for(var i=N-1;i>=N-8;i--)bg[8][i]=!!fba[fi++];
+  for(var i=N-7;i<N;i++)bg[i][8]=!!fba[fi++];
+  return bg;
+}
+
+// Draw QR onto an existing <canvas> element — large enough to scan
+function drawQR(canvasId, url) {
+  var canvas = document.getElementById(canvasId);
+  if (!canvas) return;
+  var grid = null;
+  for (var v = 2; v <= 10; v++) {
+    try { grid = makeQR(url, v); break; } catch(e) {}
+  }
+  if (!grid) return;
+  var N = grid.length;
+  var scale = 5;
+  var size = N * scale;
+  canvas.width = size;
+  canvas.height = size;
+  canvas.style.width = size + 'px';
+  canvas.style.height = size + 'px';
+  var ctx = canvas.getContext('2d');
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0, 0, size, size);
+  ctx.fillStyle = '#1a4d30';
+  for (var r = 0; r < N; r++)
+    for (var c = 0; c < N; c++)
+      if (grid[r][c]) ctx.fillRect(c*scale, r*scale, scale, scale);
+}
+
+// ─── GERENCIADOR DE ROTEAMENTO (SPA) ─────────────────────────────────────────
+var LISTA_FRUTAS = ['morango','banana','laranja','abacate','manga','mirtilo'];
+
+function gerenciarPaginasSPA() {
+  var hash = window.location.hash.substring(1);
+  var mainSection = document.querySelector('.section');
+  
+  // Cria o botão de voltar dinamicamente caso ele não exista
+  var backBtn = document.getElementById('btn-back');
+  if (!backBtn) {
+    backBtn = document.createElement('button');
+    backBtn.id = 'btn-back';
+    backBtn.innerHTML = '← Voltar para a Vitrine';
+    backBtn.onclick = function() { window.location.hash = ''; };
+    mainSection.insertBefore(backBtn, mainSection.firstChild);
+  }
+
+  // Verifica se o hash na URL é de uma fruta válida
+  if (LISTA_FRUTAS.indexOf(hash) !== -1) {
+    document.body.classList.add('spa-mode-active');
+    backBtn.style.display = 'inline-flex';
+    
+    LISTA_FRUTAS.forEach(function(idFruta) {
+      var card = document.getElementById(idFruta);
+      if (card) {
+        if (idFruta === hash) {
+          card.classList.add('selected-fruit');
+        } else {
+          card.classList.remove('selected-fruit');
+        }
+      }
+    });
+    window.scrollTo(0, 0); // Sobe o scroll para o topo da página isolada
+  } else {
+    // Caso não tenha hash válido, mostra a vitrine normal completa
+    document.body.classList.remove('spa-mode-active');
+    backBtn.style.display = 'none';
+    LISTA_FRUTAS.forEach(function(idFruta) {
+      var card = document.getElementById(idFruta);
+      if (card) card.classList.remove('selected-fruit');
+    });
+  }
+}
+
+// Inicializações ao carregar a página
+window.addEventListener('hashchange', gerenciarPaginasSPA);
+
+window.addEventListener('DOMContentLoaded', function() {
+  // 1. Gera os QR Codes apontando corretamente com o link + #id da fruta
+  var base = window.location.href.split('#')[0];
+  LISTA_FRUTAS.forEach(function(id){
+    drawQR('qr-'+id, base+'#'+id);
+  });
+  
+  // 2. Executa a checagem inicial da rota/página ativa
+  gerenciarPaginasSPA();
+});
+</script>
+</body>
+</html>
